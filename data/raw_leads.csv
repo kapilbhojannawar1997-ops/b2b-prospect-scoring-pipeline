@@ -1,0 +1,9 @@
+lead_id,company_name,industry,annual_revenue_usd,employee_count,monthly_procurement_vol_units,contact_email,region
+101,Apex Manufacturing Corp,Manufacturing,15000000,450,65000,purchasing@apexmfg.com,North America
+102,Apex Manufacturing Corp,Manufacturing,15000000,450,65000,purchasing@apexmfg.com,North America
+103,FreshLogistics FMCG Ltd,FMCG,8500000,220,28000,supplychain@freshlogistics.com,Europe
+104,Precision Parts Industries,Manufacturing,12000000,310,48000,procurement@precisionparts.com,North America
+105,Global Consumer Goods Co,FMCG,25000000,1200,95000,b2b@globalconsumer.com,Asia-Pacific
+106,Delta Tech Solutions,Technology,1800000,45,1500,leads@deltatech.io,North America
+107,Vanguard FMCG Products,FMCG,3200000,110,12000,orders@vanguardfmcg.com,Latin America
+108,Apex Industrial Tools,Manufacturing,4500000,180,18000,buyer@apexindustrial.com,Europe
