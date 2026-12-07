@@ -13,13 +13,20 @@ Leads are evaluated across multiple criteria:
   - Monthly Procurement Volume (>5,000 units): +25 pts
   - Priority Regions: +20 pts
 
-## Folder Structure
-- `data/raw_leads.csv`: Raw B2B lead dataset containing company details, revenue, employee count, procurement volume, and region.
-- `sql/prospect_scoring.sql`: SQL scripts for lead deduplication and composite weighted prospect scoring.
-- `README.md`: Project documentation and workflow details.
+## Python ETL Pipeline
 
-## SQL & Python Workflow
-1. **Data Ingestion**: Load raw CSV lead data into the SQL database.
-2. **Deduplication**: Perform SQL window function deduplication on company email and ID.
-3. **Scoring & Classification**: Run weighted scoring logic to assign lead scores and tiers (Tier 1 High Priority, Tier 2 Medium, Tier 3 Nurture).
-4. **CRM Sync**: Export scored Tier 1 prospects for direct sales outreach.
+### Prerequisites
+Install the required dependencies using pandas and numpy:
+```bash
+pip install pandas numpy
+```
+
+### Usage
+Run the Python ETL pipeline script `src/prospect_etl.py`:
+```bash
+python src/prospect_etl.py
+```
+
+### Input and Output File Paths
+- **Input File**: `data/raw_leads.csv`
+- **Output File**: `data/scored_leads.csv`
