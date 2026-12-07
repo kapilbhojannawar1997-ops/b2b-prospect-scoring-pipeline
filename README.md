@@ -1,23 +1,25 @@
-# B2B Lead & Account Prospecting Pipeline
-
-A robust end-to-end B2B Lead and Account Prospecting Pipeline designed using SQL, Python (pandas), and Excel analytical workflows tailored for regional manufacturing and FMCG buyer prioritization.
+# B2B Prospect Scoring Pipeline
 
 ## Overview
-This repository provides a data-driven framework for segmenting, deduplicating, scoring, and prioritizing incoming sales leads and target accounts. It combines database schema definitions, SQL scoring queries, automated Python ETL/scoring scripts, and sample datasets to convert raw B2B leads into high-yield sales priorities.
+This repository contains an end-to-end data pipeline for B2B prospect lead scoring, deduplication, and prioritization. The system processes raw lead datasets, applies demographic and behavioral scoring models, and outputs ranked sales prospect lists.
 
-## Repository Structure
-- `README.md`: Overview and documentation of the pipeline.
-- `schema_and_queries.sql`: SQL schema definition, views, and analytical queries for lead scoring and priority tiering.
-- `prospect_scoring.py`: Python (pandas) data pipeline for data cleaning, deduplication, fit/volume scoring, and priority tier assignment.
-- `sample_leads.csv`: Realistic sample B2B manufacturing and FMCG buyer lead dataset.
+## B2B Lead Scoring Methodology
+Leads are evaluated across multiple criteria:
+- **Firmographics**: Annual revenue, employee count, and industry vertical alignment.
+- **Volume & Intent**: Monthly procurement volume (units) and regional priority.
+- **Scoring Rules**:
+  - High Annual Revenue (>$10M): +30 pts
+  - Employee Count (>500): +25 pts
+  - Monthly Procurement Volume (>5,000 units): +25 pts
+  - Priority Regions: +20 pts
 
-## Features & Methodology
-1. **Deduplication & Data Normalization**: Cleans company names, normalizes email domains, and deduplicates lead records.
-2. **Fit & Volume Scoring**: Evaluates company size, annual revenue, order volume capacity, and industry alignment (Manufacturing, FMCG).
-3. **Priority Tiers**: Assigns leads into `Tier 1 (High)`, `Tier 2 (Medium)`, and `Tier 3 (Low)` based on combined fit and volume scores.
+## Folder Structure
+- `data/raw_leads.csv`: Raw B2B lead dataset containing company details, revenue, employee count, procurement volume, and region.
+- `sql/prospect_scoring.sql`: SQL scripts for lead deduplication and composite weighted prospect scoring.
+- `README.md`: Project documentation and workflow details.
 
-## Usage
-Run the Python pipeline script:
-```bash
-python prospect_scoring.py
-```
+## SQL & Python Workflow
+1. **Data Ingestion**: Load raw CSV lead data into the SQL database.
+2. **Deduplication**: Perform SQL window function deduplication on company email and ID.
+3. **Scoring & Classification**: Run weighted scoring logic to assign lead scores and tiers (Tier 1 High Priority, Tier 2 Medium, Tier 3 Nurture).
+4. **CRM Sync**: Export scored Tier 1 prospects for direct sales outreach.
